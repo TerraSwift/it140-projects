@@ -7,39 +7,97 @@
 # Write pseudocode, not Python code. Use clear indentation and course-appropriate
 # keywords such as INPUT, OUTPUT, IF, ELSE, WHILE, SET, or similar terms.
 
-# TODO 1: Identify the information the movement process needs.
-# Consider the player's current room and movement command.
-# - current_room: stores the name of the room the player is currently in (starts at "The Dungeon")
-# - valid_exits: dictionary mapping each room to its allowed diretional paths (North, South, East, West)
+# TODO 1: Identify information needed for movement
+SET current_room = "The Dungeon"
+SET inventory = empty list
+SET game_over = false
 
-# TODO 2: Prompt for and receive the player's movement command.
-OUTPUT "You are currently in " + curren_room
-OUTPUT "Enter a movement command (go North, go south, go East, go West) or type 'exit' to quit:"
-INPUT player_command
+# Define room exits
+SET valid_exits for each room:
+The Dungeon: North = Throne Room
+Throne Room: South = The Dungeon, East = Library
+Library: West = Throne Room, North = Forbidden Tower, East = Armory
+Forbidden Tower: South = Library
+Armory: West = Library, South = Kitchen
+Kitchen: North = Armory, South = Ballroom, East = Guard Tower
+Ballroom: North = Kitchen
+Guard Tower: West = Kitchen
 
-# TODO 3: Validate whether the requested movement is possible from the
-IF player_command equals "ecit" THEN 
-  OUTPUT "Thanks for playing!"
-# End game loop
-ELSE IF player_command starts with "go" THEN 
-  Extract direction from player_command
+# Define room items
+SET room_items:
+Throne Room = Ruby Key
+Library = Sapphire Key
+Forbidden Tower = Emerald Key
+Armory = Amethyst Key
+Kitchen = Diamond Key
+Ballroom = Opal Key
 
+# Each command turn displays the current room,
+# collects an available item, receives a movement command,
+# checks the direction, finds the destination, and updates the room.
 
-# TODO 4: Describe what happens when the movement command is valid.
-IF current_room equals "Guard Tower" THEN 
-  IF player inventory has all 6 keys THEN
-    OUTPUT "You use you 6 keys to unlock the gate and trap the Taskmaster! You win!
+# TODO 2: Repeat gameplay until the game ends
+WHILE game_over = false
+
+OUTPUT "You are currently in " + current_room
+
+# TODO 3: Check for items in the current room
+SET item = room_items[current_room]
+
+IF item is not None THEN
+    IF item is not in inventory THEN
+        ADD item to inventory
+        OUTPUT "You collected the " + item
+    END IF
+END IF
+
+# TODO 4: Check for the ending
+IF current_room = "Guard Tower" THEN
+
+    IF inventory contains all 6 keys THEN
+        OUTPUT "You use your six keys to unlock the gate and trap the Taskmaster! You win!"
+    ELSE
+        OUTPUT "The Taskmaster catches you without all six keys! Game Over."
+    END IF
+
+    SET game_over = true
+
 ELSE
-  OUTPUT "The Taskmaster catches you in the guard tower without all 6 keys! Game Over."
-END IF
 
-# TODO 5: Describe what happens when the movement command is invalid.
-ELSE
-  OUTPUT "You cannot go that way! A wall blocks your path."
-END IF
-ESE
-  OUTPUT "Invalid Command. Enter a vaid direction."
-END IF
+      # TODO 5: Request movement command
+        OUTPUT "Enter a movement command (go North, go South, go East, go West) or type exit to quit:"
+        INPUT player_command
 
-# TODO 6: Show how movement fits into repeated gameplay.
-# The final game continues accepting commands in a loop until or losing ending occurs.
+      IF player_command = "exit" THEN
+            OUTPUT "Thanks for playing!"
+            SET game_over = true
+
+        ELSE IF player_command starts with "go " THEN
+
+            # Extract direction from command
+            SET direction = Extract direction from player_command
+
+            # Check if movement is possible
+            IF direction exists in valid_exits[current_room] THEN
+
+                # Find destination room
+                SET destination = valid_exits[current_room][direction]
+
+                # Update player's location
+                SET current_room = destination
+
+                OUTPUT "You moved to " + current_room
+
+            ELSE
+                OUTPUT "You cannot go that way! A wall blocks your path."
+            END IF
+
+        ELSE
+            OUTPUT "Invalid command. Enter a valid direction."
+        END IF
+
+    END IF
+
+END WHILE
+
+OUTPUT "Game ended."
