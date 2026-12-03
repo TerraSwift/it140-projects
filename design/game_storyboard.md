@@ -19,10 +19,10 @@ Project One requires a minimum of eight rooms.
 
 1. Start room: The Dungeon (No item; Exits: North to throne room)
 2. Room: Throne Room (Item: Ruby key; Exits: South to The Dungeon, East to library)
-3. Room: Library (Item: Sapphire key; West to throne room, north to Forbidden tower, East to Armory,South to Kitchen)
-4. Room: Forbidden Tower (Item: Emerald key; Exits: South to Library)
-5. Room: Armory (Item: Amethyst key; Exits: West to Library)
-6. Room: Kitchen (Item: Diamond key; Exits: North to library, South to Ballroom, East to Guard Tower)
+3. Room: Library (Item: Sapphire key; West to throne room north to Forbidden tower, East to Armory,South to Kitchen)
+4. Room: Forbidden Tower (Item: Emerald key; Exits: to Library)
+5. Room: Armory (Item: Amethyst key; Exits: West to Library, South to kitchen)
+6. Room: Kitchen (Item: Diamond key; Exits: North to Armory, South to Ballroom, East to Guard Tower)
 7. Room: Ballroom (Item: opal key; Exits: North to Kitchen)
 8. Villain room: Guard Tower (Villian: The Taskmaster, No items; Exits: West to kitchen)
 
