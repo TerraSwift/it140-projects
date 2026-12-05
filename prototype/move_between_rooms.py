@@ -20,3 +20,24 @@ rooms = {
 #   5. Continue until the required exit condition is reached.
 
 # TODO: Run and debug all milestone cases in prototype/README.md.
+
+current_room = "Great Hall"
+
+while current_room != "exit":
+        print("\nYou are in the", current_room)
+
+        command = input("Enter your move (go North, go South, go East, go West) or exit: ").lower()
+
+        if command == "exit":
+            current_room = "exit"
+            print("Thanks for playing!")
+
+        elif command.startswith("go "):
+            direction = command[3:]
+            if direction in rooms[current_room]:
+                current_room = rooms[current_room][direction]
+            else: 
+                print("You cannot go that way!")
+                
+        else:
+            print("Invalid command. Please try again.")
